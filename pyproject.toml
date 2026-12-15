@@ -1,0 +1,7 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "Cython>=3", "numpy"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moving_source"
+version = "0.1.0"
