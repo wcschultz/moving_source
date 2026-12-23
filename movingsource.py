@@ -730,17 +730,12 @@ def full_chisq(p,
         # Ensure that we meant to fit a moving source and that we have
         # a nonzero value to divide by
 
-        if C == 0 or not movingsource:
+        if C <= 0 or not movingsource:
             best_flux = 0
             best_flux_err = np.inf
         else:
             best_flux = -B/C
-            try:
-                with np.errstate(invalid='raise'):
-                    best_flux_err = np.sqrt(1/C)
-            except FloatingPointError:
-                print(f'bad flux error calculation: C={C}')
-                best_flux_err = np.inf
+            best_flux_err = np.sqrt(1/C)
 
         # Update the guesses for the static count rate, moving object flux
         with np.errstate(divide="ignore", invalid="ignore"):
