@@ -735,7 +735,12 @@ def full_chisq(p,
             best_flux_err = np.inf
         else:
             best_flux = -B/C
-            best_flux_err = np.sqrt(1/C)
+            try:
+                with np.errstate(invalid='raise'):
+                    best_flux_err = np.sqrt(1/C)
+            except FloatingPointError:
+                print(f'bad flux error calculation: C={C}')
+                best_flux_err = np.inf
 
         # Update the guesses for the static count rate, moving object flux
         with np.errstate(divide="ignore", invalid="ignore"):
