@@ -730,7 +730,7 @@ def full_chisq(p,
         # Ensure that we meant to fit a moving source and that we have
         # a nonzero value to divide by
 
-        if C == 0 or not movingsource:
+        if C <= 0 or not movingsource:
             best_flux = 0
             best_flux_err = np.inf
         else:
